@@ -179,6 +179,31 @@ This project demonstrates:
 - Responsible AI
 - Product roadmap development
 
+## Project Documentation
+
+Explore the product strategy, technical implementation,
+AI workflows, and validation evidence behind CareerGraph AI.
+
+| Document | Description |
+|---|---|
+| [Operating Instructions](prompts/operating-instructions.pdf) | Product objectives, scoring logic, prompt engineering, and responsible AI |
+| [Implementation Playbook](docs/setup-guide.pdf) | System architecture, integrations, and implementation guide |
+| [MVP Validation Report](evaluation/test-results.pdf) | Reported workflow testing, limitations, and improvement opportunities |
+| [CRM Data Model](data/crm-schema.pdf) | Data architecture, scoring model, and governance |
+| [Scheduled Agent Specifications](agents/scheduled-agent-instructions.pdf) | AI agents, workflow automation, and human approval controls |
+| [Synthetic CRM Demonstration](assets/screenshots/synthetic-crm-demo.pdf) | Illustrative product demonstration using fictional data |
+
+### Privacy and Data Governance
+
+All public documentation has been sanitized for portfolio
+publication. Demonstration records are synthetic.
+
+Reported MVP validation results are distinguished from
+unverified recurring execution and proposed future capabilities.
+
+No private networking records, credentials, or confidential
+employer information are included.
+
 ## Author
 
 **Huyen Bezverkov**
