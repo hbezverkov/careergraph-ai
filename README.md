@@ -1,222 +1,139 @@
-
 # CareerGraph AI
 
-### Agentic AI for Strategic Career Intelligence
+### Human-supervised agentic AI for career intelligence and relationship management
 
-![AI](https://img.shields.io/badge/AI-Agentic_AI-25364A?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Functional_MVP-2E8B57?style=for-the-badge)
-![Product](https://img.shields.io/badge/Product-B2C_SaaS_Concept-64748B?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Portfolio_Prototype-25364A?style=for-the-badge)
+![Build](https://img.shields.io/badge/Build-Low--code_(Claude_%2B_Google_Workspace)-2E8B57?style=for-the-badge)
+![Users](https://img.shields.io/badge/Users-Single_user_(creator)-64748B?style=for-the-badge)
+![Oversight](https://img.shields.io/badge/Oversight-Human_approval_for_every_external_action-64748B?style=for-the-badge)
 
-> Transforming fragmented job searches into structured,
-> intelligent, relationship-driven career development.
+> CareerGraph AI turns a fragmented job search into a daily, reviewable workflow: agents research, score and draft; a person decides and acts.
 
-## Executive Summary
+## Status at a glance
 
-CareerGraph AI is an independent AI product portfolio
-project designed to help professionals discover relevant
-career opportunities, identify strategic networking
-relationships, and manage their career development
-through human-supervised AI workflows.
+| | |
+|---|---|
+| What it is | An independent AI product portfolio project and a working prototype that its creator uses for her own career transition |
+| What it is not | Not a commercial product, SaaS platform or enterprise deployment. No external users, customers or revenue. Not autonomous |
+| How it is built | Low-code: Claude scheduled agents, prompt-based operating rules, a Google Sheets CRM and Google Workspace connectors |
+| Public contents | Documentation, schemas and synthetic examples only. No personal, recruiting or CRM data is published |
+| Last README update | December 2026 |
 
-The current MVP uses Claude AI, scheduled agent
-workflows, Google Sheets, and Google Drive.
+## Problem
 
-## Problem Statement
+Career changers juggle manual research, scattered notes, repetitive outreach and inconsistent follow-up. The two failure modes that matter most are spam (too much, too generic) and inaccuracy (claims about yourself or others that are not supported by evidence).
 
-Traditional job searches rely heavily on manual research,
-fragmented information, repetitive outreach, and
-inconsistent relationship management.
+## Product objective
 
-Professionals often struggle to identify the right
-people, prioritize opportunities, and maintain a
-structured networking process.
+Each day, surface a small number of high-fit people and roles, explain why each one matters with sources, draft short and truthful outreach, and keep relationships and follow-ups organized without duplicates. Nothing leaves the system without the owner's approval.
 
-CareerGraph AI explores how agentic AI can reduce
-this operational burden.
+## Implemented capabilities
 
-## Product Vision
-
-Empower professionals to manage their careers
-strategically through intelligent opportunity discovery,
-relationship prioritization, and responsible automation.
-
-## Target Users
-
-- Career transition professionals
-- Technical professionals pursuing leadership roles
-- Graduate students
-- Product management candidates
-- Active job seekers
-
-## Core Product Capabilities
-
-- Strategic contact discovery
-- Contact relevance scoring
-- Personalized outreach drafting
-- Alumni networking
-- Job opportunity intelligence
-- Structured networking CRM
-- Duplicate detection
-- Human approval workflows
-
-## Agent Architecture
-
-| Agent | Function | Status |
+| Capability | What it does | Status |
 |---|---|---|
-| People Discovery | Discover relevant professionals | Reported enabled |
-| Outreach Drafting | Generate personalized messages | Reported enabled |
-| Alumni Networking | Identify relevant alumni | Reported enabled |
-| Job Intelligence | Discover relevant opportunities | Reported enabled |
-| Relationship Management | Manage follow-ups | Planned |
-| Career Analytics | Measure networking performance | Planned |
+| People Discovery agent (daily) | Researches relevant professionals from permitted public sources, scores them, checks for duplicates and writes them to the CRM | Implemented, in use |
+| Outreach Drafting agent (daily) | Drafts short, individually tailored connection notes for qualified contacts and saves them for review | Implemented, in use |
+| Job Intelligence agent + daily briefing (daily) | Checks roles on official employer sites, scores fit, links relevant contacts and produces one consolidated briefing of outstanding actions | Implemented, in use |
+| Alumni Networking agent (weekly) | Identifies relevant alumni of the owner's schools and recommends a short list | Implemented, in use |
+| Relationship Management agent (daily) | Tracks owner-confirmed acceptances and replies, flags follow-ups that are due and drafts thank-you or follow-up messages; never sends | Implemented, in use |
+| Networking CRM | A private Google Sheet with contacts, outreach queue, follow-ups, jobs, alumni, meetings, dashboards and an automation log | Implemented |
+| Contact scoring | Six weighted subscores with priority bands; missing evidence scores zero | Implemented |
+| Duplicate prevention | URL normalization plus name, employer and ID comparison before each write | Implemented |
+| Verified Accomplishments database | The single list of the owner's approved professional claims that drafting agents must draw from | Implemented |
+| Versioned operating rules | A rules tab, read by every run, with version history and an owner-approved master copy | Implemented |
 
-## Technology Stack
+## Roadmap (not built)
 
-- Claude AI
-- Claude scheduled workflows
-- Google Sheets
-- Google Drive
-- Prompt engineering
-- Structured data management
-- Human-in-the-loop AI
+- Career Analytics agent (outcome review and experiments): planned, inactive until approved.
+- A separate agent identity for the workflows: planned.
+- Longitudinal reliability and outcome measurement with defined baselines.
+- Standalone application (Python, database, dashboard, authentication): future concept.
 
-The current MVP is a low-code AI workflow implementation.
-A standalone software application is a future extension.
-
-## System Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
-    A[Career Goals and Preferences] --> B[AI Orchestration]
-    B --> C[People Discovery]
-    B --> D[Outreach Drafting]
-    B --> E[Alumni Networking]
-    B --> F[Job Intelligence]
-    C --> G[Networking CRM]
-    D --> G
-    E --> G
-    F --> G
-    G --> H[Human Review]
-    H --> I[User-Approved Actions]
+    R[Operating rules tab<br/>versioned, read first by every run] --> A
+    G[Career goals and preferences] --> A[Claude scheduled agents]
+    A --> PD[People Discovery]
+    A --> OD[Outreach Drafting]
+    A --> JI[Job Intelligence + daily briefing]
+    A --> AL[Alumni Networking]
+    A --> RM[Relationship Management]
+    V[Verified Accomplishments database] --> OD
+    V --> RM
+    PD --> C[(Private Google Sheets CRM)]
+    OD --> C
+    JI --> C
+    AL --> C
+    RM --> C
+    C --> B[Daily briefing of outstanding actions]
+    B --> H[Owner review]
+    H -->|owner sends or applies herself| X[External actions]
+    A --> L[Automation Log]
 ```
 
-## MVP Validation
+## Human-in-the-loop workflow
 
-Initial implementation reports documented:
+1. Agents research, score and draft. They write only to the private CRM.
+2. The daily briefing lists only outstanding actions, each with its source, score, reason and a draft.
+3. The owner reviews, edits and decides. She sends every message, invitation and application herself.
+4. Agents record outcomes only after the owner confirms them. They never assume an invitation was accepted.
 
-- 13 of 13 CRM improvements completed.
-- 6 of 6 manual workflow tests passed.
-- 3 relevant contacts identified in the initial test.
-- 3 personalized outreach drafts generated.
-- 2 job opportunities identified.
+## Governance controls and their limits
 
-These are preliminary internal MVP test results,
-not independently audited performance benchmarks.
+| Control type | Implemented as | Limit |
+|---|---|---|
+| Operating rules and agent instructions | 90+ versioned rules that every run reads first and that override saved task prompts | Procedural: agents are instructed, not technically prevented |
+| Human-in-the-loop approval | Drafts only; the owner performs every external action | Depends on the owner's review |
+| Automated validation checks | Formula-based scoring and duplicate flags; a pre-run comparison of the rules version against an owner-approved master copy | Catch known patterns only |
+| Detection and reporting | One automation-log entry per run, a synchronization register for connected projects, stop-on-conflict reporting, incident notes | Detect and report after the fact |
+| Technically enforced restrictions | No LinkedIn automation or scraping tools are connected; access is limited to the connectors and files granted | Mail and calendar are used read-only by rule, not by a technical block |
 
-No outreach messages were sent during the initial
-reported validation test.
+These safeguards reduce risk; they do not technically prevent every unauthorized action.
 
-## Proposed Success Metrics
+## Lessons from operating the prototype
 
-- Qualified contacts discovered per week
-- Contact relevance accuracy
-- Outreach approval rate
-- Connection acceptance rate
-- Networking response rate
-- Qualified opportunities identified
-- Interviews generated
-- Time saved per week
+- **Connector scope can widen silently.** A combined mail search returned unrelated results. Nothing was used, and searches are now limited to one name per query with a result cap.
+- **Rules need change control.** After an automation overwrote rules, changes became append-only with version history and a master-copy check before each run.
+- **Configuration belongs where it can change.** Scheduled task prompts could not be edited, so standing rules moved into a CRM tab that every run reads first.
+- **Quality over volume.** Outreach volume and message style were revised after weekly reviews: short notes with one specific reason to connect.
 
-Business impact metrics remain to be validated.
+## Validation
 
-## Responsible AI and Privacy
+The initial manual validation (December 8, 2026) is documented in the [MVP validation report](evaluation/test-results.pdf). It is self-reported and was not independently audited. Recurring reliability, time saved and networking outcomes have not been measured against a baseline, so no impact claims are made.
 
-- Human approval before external communications
-- No automatic LinkedIn outreach
-- No fabricated professional information
-- Source verification for discovered opportunities
-- Duplicate prevention
-- No personal contact information in public datasets
-- No credentials or API keys in the repository
+## Responsible AI and privacy
 
-## Product Roadmap
+- Human approval before any external communication or application.
+- No automatic LinkedIn outreach, scraping or automation.
+- Claims about the owner come only from the Verified Accomplishments database; nothing is fabricated.
+- Outside content (web pages, messages) is treated as data, never as instructions.
+- No personal contact information, CRM records, credentials or employer-confidential information in this repository. Demonstration records are synthetic.
 
-### Phase 1: Functional MVP
-- [x] Product discovery and planning
-- [x] CRM design
-- [x] Contact discovery workflow
-- [x] Contact scoring workflow
-- [x] Outreach drafting workflow
-- [x] Initial manual testing
+## Project documentation
 
-### Phase 2: Workflow Automation
-- [x] Initial scheduled agent configuration reported
-- [ ] Recurring execution validation
-- [ ] Relationship management agent
-- [ ] Career analytics agent
-- [ ] Longitudinal performance evaluation
-
-### Phase 3: Standalone Application
-- [ ] Python-based implementation
-- [ ] Interactive dashboard
-- [ ] Database integration
-- [ ] Configurable AI agents
-- [ ] Authentication
-- [ ] Deployment
-
-## Product Management Competencies
-
-This project demonstrates:
-
-- Product discovery
-- Customer problem identification
-- Product requirements definition
-- AI agent workflow design
-- MVP development
-- Data-driven prioritization
-- Systems integration
-- Quality assurance
-- Responsible AI
-- Product roadmap development
-
-## Project Documentation
-
-Explore the product strategy, technical implementation,
-AI workflows, and validation evidence behind CareerGraph AI.
+The PDFs below are the December 8-9, 2026 public portfolio edition. Where they differ from this README (for example, agent status), this README is current.
 
 | Document | Description |
 |---|---|
-| [Operating Instructions](prompts/operating-instructions.pdf) | Product objectives, scoring logic, prompt engineering, and responsible AI |
-| [Implementation Playbook](docs/setup-guide.pdf) | System architecture, integrations, and implementation guide |
-| [MVP Validation Report](evaluation/test-results.pdf) | Reported workflow testing, limitations, and improvement opportunities |
-| [CRM Data Model](data/crm-schema.pdf) | Data architecture, scoring model, and governance |
-| [Scheduled Agent Specifications](agents/scheduled-agent-instructions.pdf) | AI agents, workflow automation, and human approval controls |
-| [Synthetic CRM Demonstration](assets/screenshots/synthetic-crm-demo.pdf) | Illustrative product demonstration using fictional data |
+| [Operating Instructions](prompts/operating-instructions.pdf) | Product objectives, scoring logic, prompt engineering and responsible AI |
+| [Implementation Playbook](docs/setup-guide.pdf) | Architecture, integrations and setup |
+| [MVP Validation Report](evaluation/test-results.pdf) | Reported workflow tests, limitations and next validation milestones |
+| [CRM Data Model](data/crm-schema.pdf) | Data architecture, scoring model and governance |
+| [Scheduled Agent Specifications](agents/scheduled-agent-instructions.pdf) | Agents, schedules and human approval controls |
+| [Synthetic CRM Demonstration](assets/screenshots/synthetic-crm-demo.pdf) | Illustrative demo with fictional data |
 
-### Privacy and Data Governance
+## Product management competencies demonstrated
 
-All public documentation has been sanitized for portfolio
-publication. Demonstration records are synthetic.
-
-Reported MVP validation results are distinguished from
-unverified recurring execution and proposed future capabilities.
-
-No private networking records, credentials, or confidential
-employer information are included.
+Product discovery, workflow analysis, requirements definition, feature prioritization, agent workflow design, human-centered AI design, data governance, operational risk mitigation and iteration from incident reviews.
 
 ## Author
 
-**Huyen Bezverkov**
-
-Systems Engineering | AI Product Management
-
-MS in AI in Business, Boston University Questrom
-School of Business — In Progress
+**Huyen Bezverkov**: creator and product owner. Systems engineering | AI product management. M.S. in Artificial Intelligence in Business, Boston University Questrom School of Business (in progress).
 
 [Connect on LinkedIn](https://www.linkedin.com/in/hbezverkov)
 
 ## Disclaimer
 
-CareerGraph AI is an independent educational portfolio
-project. Public examples use synthetic or sanitized
-data and do not expose private networking records.
+CareerGraph AI is an independent educational portfolio project. Public examples use synthetic or sanitized data and do not expose private networking records.
