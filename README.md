@@ -35,10 +35,10 @@ Each day, surface a small number of high-fit people and roles, explain why each 
 | Outreach Drafting agent (daily) | Drafts short, individually tailored connection notes for qualified contacts and saves them for review | Implemented, in use |
 | Job Intelligence agent + daily briefing (daily) | Checks roles on official employer sites, scores fit, links relevant contacts and produces one consolidated briefing of outstanding actions | Implemented, in use |
 | Alumni Networking agent (weekly) | Identifies relevant alumni of the owner's schools and recommends a short list | Implemented, in use |
-| Relationship Management agent (daily) | Tracks owner-confirmed acceptances and replies, flags follow-ups that are due and drafts thank-you or follow-up messages; never sends | Implemented, in use |
+| Relationship Management agent (daily) | Tracks owner-confirmed acceptances and replies, flags follow-ups that are due and drafts thank-you or follow-up messages for the owner, who sends them herself | Implemented, in use |
 | Networking CRM | A private Google Sheet with contacts, outreach queue, follow-ups, jobs, alumni, meetings, dashboards and an automation log | Implemented |
 | Contact scoring | Six weighted subscores with priority bands; missing evidence scores zero | Implemented |
-| Duplicate prevention | URL normalization plus name, employer and ID comparison before each write | Implemented |
+| Duplicate checks | URL normalization plus name, employer and ID comparison before each write, with formula-based duplicate flags; reduces duplicates but does not rule them out | Implemented |
 | Verified Accomplishments database | The single list of the owner's approved professional claims that drafting agents must draw from | Implemented |
 | Versioned operating rules | A rules tab, read by every run, with version history and an owner-approved master copy | Implemented |
 
