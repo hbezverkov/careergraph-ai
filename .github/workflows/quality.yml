@@ -1,0 +1,31 @@
+name: CareerGraph Quality Gate
+
+# Repository and document checks only (docs/quality-gate.md). It does not test the
+# CareerGraph AI product, which runs outside this repository. No secrets, no network
+# services beyond the checkout, no deployment.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: CareerGraph Quality Gate
+    # Explicit OS label instead of ubuntu-latest. A label is not an immutable image:
+    # GitHub updates the image behind it, so each run logs the image and Python version.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show runner, Python and commit
+        run: |
+          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          python3 --version
+          echo "GITHUB_SHA=$GITHUB_SHA"
+      - name: Run quality gate
+        run: python3 -I scripts/quality_gate.py
