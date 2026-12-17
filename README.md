@@ -18,8 +18,9 @@ career opportunities, identify strategic networking
 relationships, and manage their career development
 through human-supervised AI workflows.
 
-The current MVP uses Claude AI, scheduled agent
-workflows, Google Sheets, and Google Drive.
+The current Functional MVP uses Claude AI, Google Sheets
+and Google Drive; scheduled agent workflows are configured
+but not yet verified over time.
 
 ## Problem Statement
 
@@ -73,7 +74,7 @@ relationship prioritization, and responsible automation.
 ## Technology Stack
 
 - Claude AI
-- Claude scheduled workflows
+- Claude scheduled workflows (configured; recurring execution not yet verified)
 - Google Sheets
 - Google Drive
 - Prompt engineering
@@ -112,6 +113,13 @@ Initial implementation reports documented:
 
 These are preliminary internal MVP test results,
 not independently audited performance benchmarks.
+
+**Maturity: Functional MVP (provisional).** The core manual
+workflows met the documented MVP acceptance gates in one
+self-reported test run on 8 Dec 2026. The results have not
+been independently reproduced, recurring scheduled execution
+has not been verified, and CareerGraph AI is not
+production-ready.
 
 No outreach messages were sent during the initial
 reported validation test.
